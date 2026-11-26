@@ -24,7 +24,6 @@ from spfm import SPFMUnit
 from spfm import announcement_feed
 from .const import CURRENCY_RM, DOMAIN, MANUFACTURER, MODEL, PAY_URL
 from .views import document_path
-from .coordinator import SPFMDataUpdateCoordinator
 
 PARALLEL_UPDATES = 0
 

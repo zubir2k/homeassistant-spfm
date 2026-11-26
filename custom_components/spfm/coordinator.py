@@ -348,14 +348,14 @@ class SPFMActivityCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
             notif = (udata.get("notifications") or {}).get("items")
             vis = udata.get("visitors") or {}
 
-            def track(bucket: str, ids: list[Any]) -> list[Any]:
+            def track(bucket: str, ids: list[Any], bucket_seen: dict[str, Any] = seen) -> list[Any]:
                 """Return ids not seen before in bucket (and remember all)."""
                 nonlocal changed
-                had = bucket in seen
-                known = set(seen.get(bucket, []))
+                had = bucket in bucket_seen
+                known = set(bucket_seen.get(bucket, []))
                 new = [i for i in ids if i not in known]
                 if new or not had:
-                    seen[bucket] = list(known | set(ids))[-500:]
+                    bucket_seen[bucket] = list(known | set(ids))[-500:]
                     changed = True
                 return new if had else []  # first sight of a bucket: baseline
 
