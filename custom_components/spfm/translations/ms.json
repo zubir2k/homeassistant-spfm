@@ -1,0 +1,156 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SPFM Selfcare",
+        "description": "Log masuk menggunakan e-mel dan kata laluan yang anda gunakan di spfm.com.my (Sunway Property Facility Management).",
+        "data": {
+          "username": "E-mel",
+          "password": "Kata laluan"
+        }
+      },
+      "units": {
+        "title": "Pilih unit",
+        "description": "Pilih unit untuk dipantau.",
+        "data": {
+          "units": "Unit"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sahkan semula SPFM",
+        "description": "Kata laluan SPFM untuk {username} tidak lagi sah. Sila masukkan kata laluan terkini.",
+        "data": {
+          "password": "Kata laluan"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurasi semula SPFM",
+        "description": "Kemas kini kelayakan SPFM Selfcare anda.",
+        "data": {
+          "username": "E-mel",
+          "password": "Kata laluan"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mel atau kata laluan tidak tepat.",
+      "two_factor": "Akaun ini mengaktifkan log masuk dua faktor (OTP) yang tidak dapat diselesaikan oleh integrasi ini. Matikan 2FA di halaman Akaun Saya portal SPFM dan cuba lagi.",
+      "cannot_connect": "Tidak dapat menghubungi spfm.com.my. Sila cuba lagi nanti.",
+      "no_units": "Tiada unit dipautkan ke akaun SPFM ini.",
+      "select_at_least_one": "Sila pilih sekurang-kurangnya satu unit.",
+      "unknown": "Ralat tidak dijangka."
+    },
+    "abort": {
+      "already_configured": "Akaun SPFM ini telah pun dikonfigurasi.",
+      "reauth_successful": "Pengesahan semula berjaya.",
+      "reconfigure_successful": "Konfigurasi semula berjaya.",
+      "unique_id_mismatch": "Akaun ini tidak sepadan dengan akaun SPFM yang dikonfigurasi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Unit dipantau",
+        "description": "Pilih unit untuk dipantau.",
+        "data": {
+          "units": "Unit"
+        }
+      }
+    },
+    "error": {
+      "select_at_least_one": "Sila pilih sekurang-kurangnya satu unit."
+    },
+    "abort": {
+      "invalid_auth": "Kelayakan yang disimpan telah ditolak. Sila sahkan semula terlebih dahulu.",
+      "cannot_connect": "Tidak dapat menghubungi spfm.com.my.",
+      "two_factor": "Log masuk dua faktor diaktifkan pada akaun ini.",
+      "unknown": "Ralat tidak dijangka."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outstanding_balance": {
+        "name": "Baki tertunggak"
+      },
+      "next_due_date": {
+        "name": "Tarikh akhir bayaran seterusnya"
+      },
+      "last_bill_amount": {
+        "name": "Jumlah bil terakhir"
+      },
+      "last_bill_date": {
+        "name": "Tarikh bil terakhir"
+      },
+      "last_payment_amount": {
+        "name": "Jumlah bayaran terakhir"
+      },
+      "last_payment_date": {
+        "name": "Tarikh bayaran terakhir"
+      },
+      "service_charge": {
+        "name": "Caj perkhidmatan"
+      },
+      "sinking_fund": {
+        "name": "Dana terikat (sinking fund)"
+      },
+      "latest_announcement": {
+        "name": "Pengumuman terkini"
+      },
+      "active_announcements": {
+        "name": "Notis"
+      },
+      "pending_visitors": {
+        "name": "Pelawat menunggu"
+      },
+      "upcoming_visitors": {
+        "name": "Pelawat akan datang"
+      }
+    },
+    "calendar": {
+      "announcements": {
+        "name": "Pengumuman"
+      },
+      "visitors": {
+        "name": "Pelawat"
+      }
+    }
+  },
+  "services": {
+    "approve_visitor": {
+      "name": "Luluskan pelawat",
+      "description": "Benarkan pelawat masuk yang sedang menunggu di pondok pengawal.",
+      "fields": {
+        "visitor_id": {
+          "name": "ID Pelawat",
+          "description": "ID daripada peristiwa spfm_visitor_pending atau sensor Pelawat menunggu."
+        },
+        "unit_id": {
+          "name": "ID Unit",
+          "description": "Hanya diperlukan jika anda mempunyai lebih daripada satu unit."
+        }
+      }
+    },
+    "reject_visitor": {
+      "name": "Tolak pelawat",
+      "description": "Tolak pelawat yang sedang menunggu di pondok pengawal.",
+      "fields": {
+        "visitor_id": {
+          "name": "ID Pelawat",
+          "description": "ID daripada peristiwa spfm_visitor_pending atau sensor Pelawat menunggu."
+        },
+        "unit_id": {
+          "name": "ID Unit",
+          "description": "Hanya diperlukan jika anda mempunyai lebih daripada satu unit."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "unit_not_found": {
+      "message": "Tiada unit SPFM yang dimuatkan sepadan dengan unit_id={unit_id}"
+    },
+    "visitor_action_failed": {
+      "message": "SPFM menolak permintaan: {error}"
+    }
+  }
+}

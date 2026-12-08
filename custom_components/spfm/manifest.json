@@ -4,6 +4,9 @@
   "after_dependencies": [
     "frontend"
   ],
+  "categories": [
+    "local_services"
+  ],
   "codeowners": [
     "@zubir2k"
   ],
@@ -22,5 +25,5 @@
   "requirements": [
     "python-spfm==0.1.0"
   ],
-  "version": "0.9.8"
+  "version": "0.9.9"
 }
