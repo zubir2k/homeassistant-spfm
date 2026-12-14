@@ -137,11 +137,11 @@ All include `unit_id`, `unit_no`, `project`. Fired items are stored in `.storage
 # Actionable phone alert for a walk-in visitor or delivery
 alias: SPFM – visitor at guardhouse
 mode: queued
-trigger:
-  - platform: event
+triggers:
+  - trigger: event
     event_type: spfm_visitor_pending
-action:
-  - service: notify.mobile_app_your_phone
+actions:
+  - action: notify.mobile_app_your_phone
     data:
       title: "🚪 {{ trigger.event.data.type | default('Visitor') | title }} at guardhouse"
       message: "{{ trigger.event.data.name }} {{ '· ' ~ trigger.event.data.vehicle if trigger.event.data.vehicle }}"
@@ -153,17 +153,17 @@ action:
           - action: "SPFM_REJECT_{{ trigger.event.data.id }}"
             title: Reject
   - wait_for_trigger:
-      - platform: event
+      - trigger: event
         event_type: mobile_app_notification_action
     timeout: "00:10:00"
   - choose:
       - conditions: "{{ wait.trigger and wait.trigger.event.data.action == 'SPFM_APPROVE_' ~ trigger.event.data.id }}"
         sequence:
-          - service: spfm.approve_visitor
+          - action: spfm.approve_visitor
             data: { visitor_id: "{{ trigger.event.data.id }}" }
       - conditions: "{{ wait.trigger and wait.trigger.event.data.action == 'SPFM_REJECT_' ~ trigger.event.data.id }}"
         sequence:
-          - service: spfm.reject_visitor
+          - action: spfm.reject_visitor
             data: { visitor_id: "{{ trigger.event.data.id }}" }
 ```
 
@@ -174,11 +174,11 @@ Push a phone notification that opens the notice when tapped:
 ```yaml
 automation:
   - alias: "SPFM new announcement"
-    trigger:
-      - platform: event
+    triggers:
+      - trigger: event
         event_type: spfm_new_announcement
-    action:
-      - service: notify.mobile_app_phone
+    actions:
+      - action: notify.mobile_app_phone
         data:
           title: "{{ trigger.event.data.project | title }}"
           message: "{{ trigger.event.data.title }}"
@@ -207,12 +207,12 @@ Bill reminder:
 ```yaml
 automation:
   - alias: "SPFM bill outstanding"
-    trigger:
-      - platform: numeric_state
+    triggers:
+      - trigger: numeric_state
         entity_id: sensor.residensi_jernih_kajang_outstanding_balance
         above: 0
-    action:
-      - service: notify.mobile_app_phone
+    actions:
+      - action: notify.mobile_app_phone
         data:
           message: >
             SPFM: RM{{ states('sensor.residensi_jernih_kajang_outstanding_balance') }}
@@ -315,6 +315,12 @@ If a dashboard is in a browser that was open before the update, refresh the page
 
 - Accounts with **two-factor (OTP) login** enabled aren't supported (setup shows a clear error).
 - This is an independent community integration, not affiliated with Sunway or the portal vendor.
+
+## 🗑️ Removal
+
+1. Go to **Settings > Devices & services**, select **Sunway Property Facilities Management**, open the three-dot menu on the entry, and click **Delete**.
+2. Open **HACS** (or **Settings > Marketplace** on HA 2026.11+), find **Sunway Property Facilities Management**, and select **Remove**.
+3. Restart Home Assistant.
 
 ## Join the community
 
