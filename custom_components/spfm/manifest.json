@@ -25,5 +25,5 @@
   "requirements": [
     "python-spfm==0.1.0"
   ],
-  "version": "0.9.9"
+  "version": "0.9.10"
 }
